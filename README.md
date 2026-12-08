@@ -57,7 +57,7 @@ With the preset, `cargo clippy` fails. Among the hits:
 - `indexing_slicing` (deny): `r[3]` panics if the length check drifts
 - `expect_used` (deny): a panicked thread becomes a second panic
 - `min_ident_chars`, `disallowed_names`: `s`, `a`, `b`, `r`, `results`
-- `missing_docs`, `must_use_candidate`: a `pub` item owes docs and `#[must_use]`
+- `missing_docs`: a `pub` item owes docs
 
 `easy-peasy` would force you to write like:
 
@@ -66,7 +66,6 @@ use std::panic::resume_unwind;
 use std::thread;
 
 /// Result codes of the replies long enough to have one.
-#[must_use]
 pub fn fetch_codes() -> Vec<u8> {
     let replies = thread::scope(|scope| {
         let workers = [scope.spawn(read_primary), scope.spawn(read_replica)];

@@ -40,6 +40,7 @@ unused_qualifications = "warn" # `a::b` where `b` is in scope.
 # easy-peasy: Nursery and pedantic
 nursery = { level = "warn", priority = -1 } # Newer lints, most of them useful.
 pedantic = { level = "warn", priority = -1 } # Strict but sound.
+must_use_candidate = "allow" # Noisy on getters; `unused_results` and `return_self_not_must_use` cover it.
 redundant_pub_crate = "allow" # Contradicts rustc `unreachable_pub`.
 
 # easy-peasy: Cargo
