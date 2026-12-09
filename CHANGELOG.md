@@ -9,7 +9,7 @@ All notable changes to easy-peasy-rust are documented in this file.
 ## 1.100.1
 
 - Remove lints and settings the preset no longer sets from `# easy-peasy:` blocks; ask first with `-i` ([#75](https://github.com/skatromb/easy-peasy-rust/issues/75))
-- End preset blocks only on a blank line so custom lints below stay intact
+- End preset blocks only on a blank line; keep custom lints below the blocks, after a blank line, or a default run removes them
 
 ## 1.100.0
 
@@ -29,7 +29,7 @@ All notable changes to easy-peasy-rust are documented in this file.
 - Add `clippy.toml` settings: `check-incompatible-msrv-in-tests`, `enum-variant-name-threshold = 2`, `struct-field-name-threshold = 2`, `pub-underscore-fields-behavior = "AllPubFields"`, `lint-commented-code = true`
 - Soften `arithmetic_side_effects`, `cast_abs_to_unsigned`, `unchecked_time_subtraction` to `warn`, and `let_underscore_drop` to `allow`
 - Document every default lint, clippy setting, edition migration group, and WPS mapping verdict
-- Add the `style: easy-peasy` README badge and publish GitHub Releases on tags
+- Add the `style: easy-peasy` README badge
 
 ## 1.99.5
 
@@ -41,14 +41,15 @@ All notable changes to easy-peasy-rust are documented in this file.
 
 ## 1.99.3
 
-- Ask once per preset block instead of per lint and prompt before replacing custom settings
-- Restore `--drop-existing` and keep missing lints in their preset blocks
+- Apply changes without prompting by default, remove `--yes`, and add `-i`/`--interactive` to prompt once per preset block and before replacing custom settings
+- Change `--drop-existing` to apply the whole preset (or flip the default answer with `-i`), and make `--diff` exit with code 1 on drift
+- List `restriction` lints individually instead of enabling the whole group, drop `get_unwrap`, `missing_asserts_for_indexing`, and `inline_asm_x86_intel_syntax`, and add `entry`/`entries` to `disallowed-names`
 
 ## 1.99.2
 
-- Sync only lints supported by the workspace Rust toolchain
+- Sync only lints supported by the workspace Rust toolchain (down to Rust 1.50)
 - Add `--diff` flag to preview preset drift
-- Lower `too-many-lines-threshold` to 20, enable `semicolon_inside_block`, and lint public items like private ones
+- Lower `too-many-lines-threshold` to 20, allow `semicolon_outside_block`, lint public items like private ones, allow `dbg!`/`print!` in tests, enable `upper-case-acronyms-aggressive`, and disallow `yes`
 - Keep section headers without inline preset comments when installing
 
 ## 1.99.1

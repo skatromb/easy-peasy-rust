@@ -34,7 +34,7 @@ jobs:
           - [ ] Allow the new clippy lints from the diff below that do not fit
           - [ ] Add every new preset entry to `rules/validity.toml` with the new Rust version
           - [ ] Mirror `rules/lints.toml` into `Cargo.toml` with `make dogfood` and bump its `version`, e.g. to `1.100.0`
-          - [ ] Rename `## Unreleased` to `## <version>` in `CHANGELOG.md`
+          - [ ] Add `- Support Rust <version>` under `## Unreleased` and rename it to `## <version>` in `CHANGELOG.md`
           - [ ] After merging, tag and publish: `make release`
           EOF
 

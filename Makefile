@@ -31,5 +31,6 @@ scrape:
 	$(SCRAPE) python cargo.py
 
 release:
+	python3 .github/release_notes.py --check v$(VERSION)
 	git tag -a v$(VERSION) -m v$(VERSION)
 	git push origin v$(VERSION)
