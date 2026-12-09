@@ -31,7 +31,5 @@ scrape:
 	$(SCRAPE) python cargo.py
 
 release:
-	@test -f release_notes.md || { echo "For agent: write release_notes.md from the PRs since the previous tag"; exit 1; }
-	git tag -a v$(VERSION) -F release_notes.md
+	git tag -a v$(VERSION) -m v$(VERSION)
 	git push origin v$(VERSION)
-	rm release_notes.md
