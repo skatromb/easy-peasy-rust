@@ -2,7 +2,7 @@
 
 All notable changes to easy-peasy-rust are documented in this file.
 
-## Unreleased
+## 1.100.2
 
 - Allow `clippy::must_use_candidate` in the preset while keeping `clippy::return_self_not_must_use` enabled ([#82](https://github.com/skatromb/easy-peasy-rust/pull/82))
 
