@@ -25,14 +25,17 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
 
-      - name: make dogfood
-        run: make dogfood && git diff --exit-code
+      - name: Install just
+        uses: extractions/setup-just@v4
 
-      - name: make lint
-        run: make lint
+      - name: just dogfood
+        run: just dogfood && git diff --exit-code
 
-      - name: make test
-        run: make test
+      - name: just lint
+        run: just lint
+
+      - name: just test
+        run: just test
 
   old-rust:
     name: Test old Rust

@@ -2,10 +2,10 @@ name: Scraper
 
 on:
   pull_request:
-    paths: [rules/external/scraper/**]
+    paths: [rules/external/scraper/**, justfile]
   push:
     branches: [main]
-    paths: [rules/external/scraper/**]
+    paths: [rules/external/scraper/**, justfile]
 
 concurrency:
   group: scraper-${{ github.ref }}
@@ -26,5 +26,8 @@ jobs:
       - name: Install Python 3.14
         run: uv python install 3.14
 
-      - name: make lint-python
-        run: make lint-python
+      - name: Install just
+        uses: extractions/setup-just@v4
+
+      - name: just lint-python
+        run: just lint-python

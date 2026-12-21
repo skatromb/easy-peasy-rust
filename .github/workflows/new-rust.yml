@@ -29,13 +29,13 @@ jobs:
           gh pr comment "$PR" --body-file - <<'EOF'
           New Rust, new preset release:
 
-          - [ ] Refresh `rules/external` with `make scrape`
+          - [ ] Refresh `rules/external` with `just scrape`
           - [ ] Add the new rustc lints worth having from the [Rust changelog](https://doc.rust-lang.org/stable/releases.html)
           - [ ] Allow the new clippy lints from the diff below that do not fit
           - [ ] Add every new preset entry to `rules/validity.toml` with the new Rust version
-          - [ ] Mirror `rules/lints.toml` into `Cargo.toml` with `make dogfood` and bump its `version`, e.g. to `1.100.0`
+          - [ ] Mirror `rules/lints.toml` into `Cargo.toml` with `just dogfood` and bump its `version`, e.g. to `1.100.0`
           - [ ] Add `- Support Rust <version>` under `## Unreleased` and rename it to `## <version>` in `CHANGELOG.md`
-          - [ ] After merging, tag and publish: `make release`
+          - [ ] After merging, tag and publish: `just release`
           EOF
 
   transferred:

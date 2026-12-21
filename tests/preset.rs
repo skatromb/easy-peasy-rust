@@ -92,7 +92,7 @@ fn listings_match_toolchain() {
             .next()
             .unwrap()
             .trim_end_matches([',', '.']);
-        assert_eq!(scraped, rust, "run `make scrape` for Rust {rust}");
+        assert_eq!(scraped, rust, "run `just scrape` for Rust {rust}");
     }
 }
 
