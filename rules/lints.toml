@@ -162,12 +162,14 @@ verbose_file_reads = "warn" # `fs::read_to_string` over opening and reading.
 # easy-peasy: Consistent style
 allow_attributes = "warn" # `#[expect]` over `#[allow]`: it says when the lint stops firing.
 allow_attributes_without_reason = "warn" # Every `#[expect]` says why.
+deprecated_attributes_without_note = "warn" # Every `#[deprecated]` says why and what to use instead.
 doc_include_without_cfg = "warn" # `#[cfg_attr(doc, doc = include_str!(..))]` keeps it out of the binary.
 doc_paragraphs_missing_punctuation = "warn" # Doc sentences end with a period.
 empty_drop = "warn" # An empty `Drop` only blocks moves out of the type.
 empty_enum_variants_with_brackets = "warn" # `A` over `A()`.
 empty_structs_with_brackets = "warn" # `struct A;` over `struct A {}`.
 large_include_file = "warn" # Threshold in clippy.toml.
+must_use_without_reason = "warn" # Every `#[must_use]` says why the value matters.
 redundant_type_annotations = "warn" # `let x: String = String::new()`.
 semicolon_inside_block = "warn" # `{ x; }`: temporaries drop at once.
 unseparated_literal_suffix = "warn" # `1_u32` over `1u32`.
