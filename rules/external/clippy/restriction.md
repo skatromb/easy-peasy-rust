@@ -1,6 +1,6 @@
 # clippy restriction
 
-Every lint of the clippy `restriction` group as of Rust 1.100. All are allowed by default.
+Every lint of the clippy `restriction` group as of Rust 1.101. All are allowed by default.
 
 | Lint | Description |
 | --- | --- |
@@ -24,6 +24,7 @@ Every lint of the clippy `restriction` group as of Rust 1.100. All are allowed b
 | [`default_numeric_fallback`](https://rust-lang.github.io/rust-clippy/stable/index.html#default_numeric_fallback) | usage of unconstrained numeric literals which may cause default numeric fallback. |
 | [`default_union_representation`](https://rust-lang.github.io/rust-clippy/stable/index.html#default_union_representation) | unions without a `#[repr(C)]` attribute |
 | [`definition_in_module_root`](https://rust-lang.github.io/rust-clippy/stable/index.html#definition_in_module_root) | definitions in `mod.rs` should be in named files |
+| [`deprecated_attributes_without_note`](https://rust-lang.github.io/rust-clippy/stable/index.html#deprecated_attributes_without_note) | ensures that all `deprecated` attributes have a `note` field |
 | [`deref_by_slicing`](https://rust-lang.github.io/rust-clippy/stable/index.html#deref_by_slicing) | slicing instead of dereferencing |
 | [`disallowed_script_idents`](https://rust-lang.github.io/rust-clippy/stable/index.html#disallowed_script_idents) | usage of non-allowed Unicode scripts |
 | [`doc_include_without_cfg`](https://rust-lang.github.io/rust-clippy/stable/index.html#doc_include_without_cfg) | check if files included in documentation are behind `cfg(doc)` |
@@ -76,6 +77,7 @@ Every lint of the clippy `restriction` group as of Rust 1.100. All are allowed b
 | [`modulo_arithmetic`](https://rust-lang.github.io/rust-clippy/stable/index.html#modulo_arithmetic) | any modulo arithmetic statement |
 | [`multiple_inherent_impl`](https://rust-lang.github.io/rust-clippy/stable/index.html#multiple_inherent_impl) | Multiple inherent impl that could be grouped |
 | [`multiple_unsafe_ops_per_block`](https://rust-lang.github.io/rust-clippy/stable/index.html#multiple_unsafe_ops_per_block) | more than one unsafe operation per `unsafe` block |
+| [`must_use_without_reason`](https://rust-lang.github.io/rust-clippy/stable/index.html#must_use_without_reason) | `#[must_use]` attribute without a reason |
 | [`mutex_atomic`](https://rust-lang.github.io/rust-clippy/stable/index.html#mutex_atomic) | using a mutex where an atomic value could be used instead. |
 | [`mutex_integer`](https://rust-lang.github.io/rust-clippy/stable/index.html#mutex_integer) | using a mutex for an integer type |
 | [`needless_raw_strings`](https://rust-lang.github.io/rust-clippy/stable/index.html#needless_raw_strings) | suggests using a string literal when a raw string literal is unnecessary |

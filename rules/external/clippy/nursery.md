@@ -1,6 +1,6 @@
 # clippy nursery
 
-Every lint of the clippy `nursery` group as of Rust 1.100. All are allowed by default.
+Every lint of the clippy `nursery` group as of Rust 1.101. All are allowed by default.
 
 | Lint | Description |
 | --- | --- |
@@ -26,6 +26,7 @@ Every lint of the clippy `nursery` group as of Rust 1.100. All are allowed by de
 | [`needless_collect`](https://rust-lang.github.io/rust-clippy/stable/index.html#needless_collect) | collecting an iterator when collect is not needed |
 | [`needless_pass_by_ref_mut`](https://rust-lang.github.io/rust-clippy/stable/index.html#needless_pass_by_ref_mut) | using a `&mut` argument when it's not mutated |
 | [`needless_type_cast`](https://rust-lang.github.io/rust-clippy/stable/index.html#needless_type_cast) | binding defined with one type but always cast to another |
+| [`new_instead_of_clear`](https://rust-lang.github.io/rust-clippy/stable/index.html#new_instead_of_clear) | creating a new collection instead of calling `.clear()` |
 | [`non_send_fields_in_send_ty`](https://rust-lang.github.io/rust-clippy/stable/index.html#non_send_fields_in_send_ty) | there is a field that is not safe to be sent to another thread in a `Send` struct |
 | [`option_if_let_else`](https://rust-lang.github.io/rust-clippy/stable/index.html#option_if_let_else) | reimplementation of Option::map_or |
 | [`or_fun_call`](https://rust-lang.github.io/rust-clippy/stable/index.html#or_fun_call) | using any `*or` method with a function call, which suggests `*or_else` |

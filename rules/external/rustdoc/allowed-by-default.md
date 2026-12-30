@@ -1,6 +1,6 @@
 # rustdoc allowed by default
 
-Every stable rustdoc lint that is allowed by default as of Rust 1.100.
+Every stable rustdoc lint that is allowed by default as of Rust 1.101.
 
 | Lint | Description |
 | --- | --- |

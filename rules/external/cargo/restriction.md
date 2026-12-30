@@ -1,6 +1,6 @@
 # Cargo restriction
 
-Every lint of the Cargo `restriction` group that is allowed by default as of Rust 1.100.
+Every lint of the Cargo `restriction` group that is allowed by default as of Rust 1.101.
 
 | Lint | Description |
 | --- | --- |

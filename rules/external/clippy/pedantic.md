@@ -1,6 +1,6 @@
 # clippy pedantic
 
-Every lint of the clippy `pedantic` group as of Rust 1.100. All are allowed by default.
+Every lint of the clippy `pedantic` group as of Rust 1.101. All are allowed by default.
 
 | Lint | Description |
 | --- | --- |
@@ -8,6 +8,7 @@ Every lint of the clippy `pedantic` group as of Rust 1.100. All are allowed by d
 | [`assigning_clones`](https://rust-lang.github.io/rust-clippy/stable/index.html#assigning_clones) | assigning the result of cloning may be inefficient |
 | [`bool_to_int_with_if`](https://rust-lang.github.io/rust-clippy/stable/index.html#bool_to_int_with_if) | using if to convert bool to int |
 | [`borrow_as_ptr`](https://rust-lang.github.io/rust-clippy/stable/index.html#borrow_as_ptr) | borrowing just to cast to a raw pointer |
+| [`bufreader_stdin`](https://rust-lang.github.io/rust-clippy/stable/index.html#bufreader_stdin) | using `BufReader::new` with `Stdin` or `StdinLock` is unnecessary and less efficient |
 | [`case_sensitive_file_extension_comparisons`](https://rust-lang.github.io/rust-clippy/stable/index.html#case_sensitive_file_extension_comparisons) | Checks for calls to ends_with with case-sensitive file extensions |
 | [`cast_lossless`](https://rust-lang.github.io/rust-clippy/stable/index.html#cast_lossless) | casts using `as` that are known to be lossless, e.g., `x as u64` where `x: u8` |
 | [`cast_possible_truncation`](https://rust-lang.github.io/rust-clippy/stable/index.html#cast_possible_truncation) | casts that may cause truncation of the value, e.g., `x as u8` where `x: u32`, or `x as i32` where `x: f32` |
@@ -22,6 +23,7 @@ Every lint of the clippy `pedantic` group as of Rust 1.100. All are allowed by d
 | [`copy_iterator`](https://rust-lang.github.io/rust-clippy/stable/index.html#copy_iterator) | implementing `Iterator` on a `Copy` type |
 | [`decimal_bitwise_operands`](https://rust-lang.github.io/rust-clippy/stable/index.html#decimal_bitwise_operands) | use binary, hex, or octal literals for bitwise operations |
 | [`default_trait_access`](https://rust-lang.github.io/rust-clippy/stable/index.html#default_trait_access) | checks for literal calls to `Default::default()` |
+| [`deprecated_attributes_without_since`](https://rust-lang.github.io/rust-clippy/stable/index.html#deprecated_attributes_without_since) | ensures that all `deprecated` attributes have a `since` field |
 | [`doc_broken_link`](https://rust-lang.github.io/rust-clippy/stable/index.html#doc_broken_link) | broken document link |
 | [`doc_comment_double_space_linebreaks`](https://rust-lang.github.io/rust-clippy/stable/index.html#doc_comment_double_space_linebreaks) | double space used for doc comment hard line break instead of `\` |
 | [`doc_link_with_quotes`](https://rust-lang.github.io/rust-clippy/stable/index.html#doc_link_with_quotes) | possible typo for an intra-doc link |
@@ -40,6 +42,7 @@ Every lint of the clippy `pedantic` group as of Rust 1.100. All are allowed by d
 | [`format_collect`](https://rust-lang.github.io/rust-clippy/stable/index.html#format_collect) | `format!`ing every element in a collection, then collecting the strings into a new `String` |
 | [`format_push_string`](https://rust-lang.github.io/rust-clippy/stable/index.html#format_push_string) | `format!(..)` appended to existing `String` |
 | [`if_not_else`](https://rust-lang.github.io/rust-clippy/stable/index.html#if_not_else) | `if` branches that could be swapped so no negation operation is necessary on the condition |
+| [`ifs_as_logical_ops`](https://rust-lang.github.io/rust-clippy/stable/index.html#ifs_as_logical_ops) | `if` conditions that can be rewritten as logical operators |
 | [`ignore_without_reason`](https://rust-lang.github.io/rust-clippy/stable/index.html#ignore_without_reason) | ignored tests without messages |
 | [`ignored_unit_patterns`](https://rust-lang.github.io/rust-clippy/stable/index.html#ignored_unit_patterns) | suggest replacing `_` by `()` in patterns where appropriate |
 | [`implicit_clone`](https://rust-lang.github.io/rust-clippy/stable/index.html#implicit_clone) | implicitly cloning a value by invoking a function on its dereferenced type |
