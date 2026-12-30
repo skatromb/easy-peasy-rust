@@ -2,6 +2,11 @@
 
 All notable changes to easy-peasy-rust are documented in this file.
 
+## 1.101.0
+
+- Support Rust 1.101
+- Enable `clippy::deprecated_attributes_without_note` and `clippy::must_use_without_reason` as `warn`
+
 ## 1.100.2
 
 - Allow `clippy::must_use_candidate` in the preset because it is too spammy. `clippy::return_self_not_must_use` is kept ([#82](https://github.com/skatromb/easy-peasy-rust/pull/82))
