@@ -1,6 +1,6 @@
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
-use anyhow::{Context as _, Result, ensure};
+use anyhow::{Context as _, Result};
 use cargo_metadata::MetadataCommand;
 
 use crate::toml_file::TomlFile;
@@ -11,14 +11,12 @@ pub(crate) struct Workspace {
 }
 
 impl Workspace {
-    pub(crate) fn locate(path: &Path) -> Result<Self> {
-        ensure!(path.is_dir(), "{} is not a directory", path.display());
-
+    pub(crate) fn locate() -> Result<Self> {
         let metadata = MetadataCommand::new()
-            .current_dir(path)
             .no_deps()
             .exec()
-            .with_context(|| format!("reading the workspace at {}", path.display()))?;
+            .context("reading the Cargo workspace")?;
+
         let root = metadata.workspace_root;
         let root_manifest = root.join("Cargo.toml");
 
@@ -34,10 +32,6 @@ impl Workspace {
             root: root.into(),
             members,
         })
-    }
-
-    pub(crate) fn root(&self) -> &Path {
-        &self.root
     }
 
     pub(crate) fn cargo_toml(&self) -> Result<TomlFile> {

@@ -8,7 +8,6 @@ mod toolchain;
 mod workspace;
 
 use std::io::{IsTerminal as _, Write as _, stdin, stdout};
-use std::path::{Path, PathBuf};
 
 use anyhow::{Result, ensure};
 use clap::{Args, Parser};
@@ -21,16 +20,7 @@ use workspace::Workspace;
 enum Cargo {
     /// Install the easy-peasy-rust lint preset into a crate or workspace.
     #[command(version)]
-    EasyPeasy(CliArgs),
-}
-
-#[derive(Args)]
-struct CliArgs {
-    /// Any directory inside the crate or workspace.
-    #[arg(default_value = ".")]
-    path: PathBuf,
-    #[command(flatten)]
-    choices: Choices,
+    EasyPeasy(Choices),
 }
 
 #[derive(Args, Clone, Copy)]
@@ -47,15 +37,14 @@ struct Choices {
 }
 
 fn main() -> Result<()> {
-    let Cargo::EasyPeasy(cli_args) = Cargo::parse();
-    let choices = cli_args.choices;
+    let Cargo::EasyPeasy(choices) = Cargo::parse();
 
     if choices.interactive {
         ensure!(stdin().is_terminal(), "`--interactive` needs a terminal");
         writeln!(stdout(), "Press Enter for the default answer.\n")?;
     }
 
-    let files = merged(&cli_args.path, choices)?;
+    let files = merged(choices)?;
     if choices.check {
         return compare(&files);
     }
@@ -80,9 +69,9 @@ fn save(files: &[TomlFile]) -> Result<()> {
     Ok(())
 }
 
-fn merged(path: &Path, choices: Choices) -> Result<Vec<TomlFile>> {
-    let workspace = Workspace::locate(path)?;
-    let toolchain = Toolchain::detect(workspace.root())?;
+fn merged(choices: Choices) -> Result<Vec<TomlFile>> {
+    let workspace = Workspace::locate()?;
+    let toolchain = Toolchain::detect()?;
     let mut clippy_toml = workspace.clippy_toml()?;
     let mut skipped = block::section(&mut clippy_toml, |file| {
         merge::settings(file.doc_mut(), choices, &toolchain)

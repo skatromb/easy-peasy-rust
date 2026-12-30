@@ -1,5 +1,4 @@
 use std::collections::HashSet;
-use std::path::Path;
 use std::process::Command;
 
 use anyhow::{Context as _, Result};
@@ -17,8 +16,8 @@ pub(crate) struct Toolchain {
 }
 
 impl Toolchain {
-    pub(crate) fn detect(root: &Path) -> Result<Self> {
-        let rust = rust_release(root)?;
+    pub(crate) fn detect() -> Result<Self> {
+        let rust = rust_release()?;
         let known = known_by(&rust)?;
         Ok(Self { rust, known })
     }
@@ -58,17 +57,18 @@ impl Toolchain {
     }
 }
 
-fn rust_release(root: &Path) -> Result<Version> {
+fn rust_release() -> Result<Version> {
     let output = Command::new("rustc")
         .arg("--version")
-        .current_dir(root)
         .output()
         .context("running rustc --version")?;
+
     let banner = String::from_utf8(output.stdout)?;
     let version = banner
         .split_whitespace()
         .nth(1)
         .with_context(|| format!("reading the rustc version from `{banner}`"))?;
+
     let rustc = Version::parse(version)?;
     Ok(Version::new(rustc.major, rustc.minor, 0))
 }
