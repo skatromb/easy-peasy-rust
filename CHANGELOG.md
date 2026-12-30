@@ -2,6 +2,10 @@
 
 All notable changes to easy-peasy-rust are documented in this file.
 
+## 1.101.1
+
+- Update yanked `serde`, `serde_core`, and `serde_derive` from `1.0.229` to `1.0.230` in `Cargo.lock`
+
 ## 1.101.0
 
 - Support Rust 1.101
