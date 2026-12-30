@@ -2,7 +2,7 @@
 
 All notable changes to easy-peasy-rust are documented in this file.
 
-## Unreleased
+## 1.101.2
 
 - Remove the `[path]` CLI argument so `rustup` always resolves the target workspace's Rust toolchain; run `cargo easy-peasy` from inside the crate or workspace
 
