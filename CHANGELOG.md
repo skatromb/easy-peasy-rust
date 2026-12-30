@@ -2,6 +2,10 @@
 
 All notable changes to easy-peasy-rust are documented in this file.
 
+## Unreleased
+
+- Remove the `[path]` CLI argument so `rustup` always resolves the target workspace's Rust toolchain; run `cargo easy-peasy` from inside the crate or workspace
+
 ## 1.101.1
 
 - Update yanked `serde`, `serde_core`, and `serde_derive` from `1.0.229` to `1.0.230` in `Cargo.lock`

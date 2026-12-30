@@ -45,8 +45,8 @@ fn read(dir: &TempDir, name: &str) -> String {
 fn install(dir: &TempDir, flags: &[&str]) -> Output {
     Command::new(BIN)
         .arg("easy-peasy")
-        .arg(dir.path())
         .args(flags)
+        .current_dir(dir.path())
         .stdin(Stdio::null())
         .output()
         .unwrap()
@@ -56,7 +56,7 @@ fn ask(dir: &TempDir) -> PtySession {
     let mut command = Command::new(BIN);
     let _ = command
         .args(["easy-peasy", "--interactive"])
-        .arg(dir.path());
+        .current_dir(dir.path());
     spawn_command(command, Some(30_000)).unwrap()
 }
 

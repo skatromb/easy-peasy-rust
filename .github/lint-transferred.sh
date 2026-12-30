@@ -7,7 +7,7 @@ counts=$2
 cp "$toolchain_file" transferred/rust-toolchain.toml
 cd transferred
 rustup toolchain install
-../target/release/cargo-easy-peasy easy-peasy . --drop-existing
+../target/release/cargo-easy-peasy easy-peasy --drop-existing
 
 cargo clippy \
   --workspace \
