@@ -58,11 +58,10 @@ jobs:
           repository: skatromb/transferred
           path: transferred
 
-      - name: Install the preset into transferred
+      - name: Build cargo-easy-peasy
         run: |
           rustup toolchain install
           cargo build --release
-          target/release/cargo-easy-peasy easy-peasy transferred --drop-existing
 
       - name: Lint transferred with the old Rust
         run: .github/lint-transferred.sh base/rust-toolchain.toml old_lints.txt
